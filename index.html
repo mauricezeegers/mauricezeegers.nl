@@ -7314,7 +7314,7 @@
       var r = D.research, y = r.year, lbl = "compared with the previous 12 months";
       var last12 = metric("Publications last 12 months", fmt(r.papers12m || 0), pctDelta(r.papers12m, r.papersPrev12m, lbl), "vs previous 12 months");
       /* h-index is a static figure, not part of the weekly refresh */
-      if(size !== "tile"){ return last12 + metric("h-index", "83", "", ""); }
+      if(size !== "tile"){ return last12 + metric("h-index", "84", "", ""); }
       return last12 +
              metric("Publications this year", fmt(r.papersThisYear || 0), "", "", y ? esc(y) : "") +
              metric("Publications last year", fmt(r.papersLastYear || 0), "", "", y ? esc(y - 1) : "");
