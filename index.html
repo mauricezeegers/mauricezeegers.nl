@@ -7207,7 +7207,20 @@
       else if(active && ago(o.li) > 14){ out.push(["warn", "Inspect (last one " + ago(o.li) + " days ago)"]); }
       else if(month >= 10 && month <= 11 && ago(o.li) > 60){ out.push(["warn", "Pre-winter check (last inspection " + ago(o.li) + " days ago)"]); }
       var li = o.ins.slice().sort(function(a, b){ return dt(b[0]) - dt(a[0]); })[0];
-      if(li && +li[3] <= 2){ out.push(["warn", "Check winter stores (food " + li[3] + "/5 on " + dm(dt(li[0])) + ")"]); }
+      /* winter tips per hive (December to February): mite count after the oxalic treatment, then stores by weight */
+      var cold = month === 12 || month <= 2;
+      var ox = last(o.tr.filter(function(r){ return /oxal/i.test(r[2]) && dt(r[0]).getMonth() % 11 < 2; }));
+      if(cold && ox && ago(ox) < 10){
+        out.push(["task", "Count the mite drop around " + dm(new Date(ox.getFullYear(), ox.getMonth(), ox.getDate() + 7))]);
+      } else if(cold && h.queen && li){
+        var pop = +li[2], food = +li[3], when = " on " + dm(dt(li[0]));
+        var syrup = fmt(total(o.fe.filter(function(r){ return dt(r[0]) >= new Date(B.s0.getFullYear(), 9, 1); })), 1) + " l syrup since October";
+        if(pop >= 4 && food <= 3){ out.push(["warn", "Check weight first: large colony (" + pop + "/5), stores " + food + "/5" + when + "; fondant if light"]); }
+        else if(pop <= 3){ out.push(["note", "Smaller colony (" + pop + "/5): check weight without opening, " + syrup]); }
+        else { out.push(["ok", "Check stores by weight: " + food + "/5" + when + ", " + syrup]); }
+      }
+      if((cold || (month >= 3 && month <= 5)) && h.queen && !h.queenColor){ out.push(["note", "Mark the queen in spring"]); }
+      if(!cold && li && +li[3] <= 2){ out.push(["warn", "Check winter stores (food " + li[3] + "/5 on " + dm(dt(li[0])) + ")"]); }
       of(B.tasks, h.name).forEach(function(t){ out.push(["task", "Task: " + t[0]]); });
       if(li && li[5] && !/marked|removed|replaced|added/i.test(li[5])){ out.push(["note", "Note " + dm(dt(li[0])) + ": " + li[5]]); }
       /* the winter treatment is done once an oxalic treatment is logged on or after 1 December */
