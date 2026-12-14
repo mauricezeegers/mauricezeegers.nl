@@ -7210,7 +7210,10 @@
       if(li && +li[3] <= 2){ out.push(["warn", "Check winter stores (food " + li[3] + "/5 on " + dm(dt(li[0])) + ")"]); }
       of(B.tasks, h.name).forEach(function(t){ out.push(["task", "Task: " + t[0]]); });
       if(li && li[5] && !/marked|removed|replaced|added/i.test(li[5])){ out.push(["note", "Note " + dm(dt(li[0])) + ": " + li[5]]); }
-      if(winter && h.queen){ out.push(["ok", "Winter oxalic treatment in December (broodless)"]); }
+      /* the winter treatment is done once an oxalic treatment is logged on or after 1 December */
+      var dec1 = new Date(month >= 10 ? today.getFullYear() : today.getFullYear() - 1, 11, 1);
+      var winterDone = o.tr.some(function(r){ return /oxal/i.test(r[2]) && dt(r[0]) >= dec1; });
+      if(winter && h.queen && !winterDone){ out.push(["ok", "Winter oxalic treatment in December (broodless)"]); }
       if(!out.length){ out.push(["ok", "On track"]); }
       return out;
     }
