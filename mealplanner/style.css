@@ -1,3 +1,5 @@
+@font-face{font-family:Fraunces;src:url(fonts/fraunces.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Karla;src:url(fonts/karla.woff2) format('woff2');font-weight:400 700;font-display:swap}
 :root{--bg:#f8f3e8;--card:#fffdf8;--fg:#3a2d22;--muted:#7c6b5b;--line:#e3d9c6;--green:#4b6b45;--terra:#c46a3a}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.45 -apple-system,BlinkMacSystemFont,Roboto,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
@@ -46,3 +48,61 @@ label{display:block;margin:10px 0}
 .photo{display:block;width:100%;height:160px;object-fit:cover;border-radius:10px;margin-bottom:8px}
 .photo.big{height:260px}
 img[hidden]{display:none}
+
+/* ---------- stijlen ---------- */
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-3px}
+#logo{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--green);color:var(--card)}
+#logo .icon{width:22px;height:22px}
+#sync{display:grid;place-items:center;min-width:44px;padding:0}
+#sync.spin .icon{animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(-360deg)}}
+nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.pagehead{display:none}
+.styles{justify-content:center;margin:28px 0 8px}.styles button{font-size:14px;min-height:38px;padding:6px 12px}
+.meal .unit{min-width:34px}
+.grid.bar{margin-bottom:12px}
+
+/* Keukentafel: zoals de Lovable-app */
+body[data-style=keukentafel]{font-family:Karla,ui-sans-serif,system-ui,sans-serif;display:flex;flex-direction:column;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+[data-style=keukentafel] h1,[data-style=keukentafel] h2,[data-style=keukentafel] h3{font-family:Fraunces,Georgia,serif;letter-spacing:-.01em}
+[data-style=keukentafel] header,[data-style=keukentafel] main{width:100%;max-width:1024px}
+[data-style=keukentafel] header{order:1}
+[data-style=keukentafel] nav{order:2;position:static;width:100%;max-width:1024px;margin:0 auto;padding:0 10px 10px;background:transparent;border:0;border-bottom:1px solid var(--line);gap:4px;flex-wrap:wrap}
+[data-style=keukentafel] nav button{flex:0 1 auto;flex-direction:row;gap:8px;min-height:42px;padding:6px 14px;border-radius:10px;font-size:15px;font-weight:500}
+[data-style=keukentafel] nav button.on{background:#efe6d3;color:var(--fg);box-shadow:none}
+[data-style=keukentafel] main{order:3;padding-top:24px;padding-bottom:40px}
+[data-style=keukentafel] .pagehead{display:block;margin-bottom:20px}
+.pagehead h1{display:flex;gap:10px;align-items:center;font-size:30px}.pagehead .icon{width:28px;height:28px;color:var(--terra)}.pagehead p{margin:4px 0 0}
+[data-style=keukentafel] .card{box-shadow:0 1px 3px rgba(60,40,20,.06)}
+[data-style=keukentafel] .card h2{font-size:17px}
+
+/* Strak: rustig wit, zoals een iPhone-app */
+body[data-style=strak]{--bg:#f2f2f7;--card:#fff;--fg:#111;--muted:#6e6e73;--line:#e5e5ea;--green:#0a7d6c;--terra:#0a7d6c}
+[data-style=strak] h1,[data-style=strak] h2,[data-style=strak] h3{font-family:inherit;font-weight:700;letter-spacing:-.02em}
+[data-style=strak] #logo{display:none}
+[data-style=strak] header h1{font-size:28px}
+[data-style=strak] .card{border:0;border-radius:18px}
+[data-style=strak] button,[data-style=strak] input,[data-style=strak] select,[data-style=strak] textarea{border-color:transparent;background:#fff}
+[data-style=strak] .card button,[data-style=strak] .card input,[data-style=strak] .card select{background:#f2f2f7}
+[data-style=strak] button.on,[data-style=strak] button.primary{background:var(--green);color:#fff}
+[data-style=strak] button.ghost,[data-style=strak] nav button,[data-style=strak] .meal .name{background:transparent}
+[data-style=strak] nav button.on{background:transparent;color:var(--green);box-shadow:none}
+[data-style=strak] .box{border-radius:50%;border-color:#c7c7cc}[data-style=strak] .done .box{border-color:var(--green)}
+
+/* Egeïsch: wit en diepblauw */
+body[data-style=egeisch]{--bg:#eef4fa;--card:#fff;--fg:#10243e;--muted:#5a6f8a;--line:#cfdded;--green:#12549c;--terra:#e0a106}
+[data-style=egeisch] header{max-width:none;background:var(--green);color:#fff;padding-left:max(14px,calc((100% - 1080px)/2));padding-right:max(14px,calc((100% - 1080px)/2));margin-bottom:16px}
+[data-style=egeisch] header #status,[data-style=egeisch] header .ghost{color:#fff}
+[data-style=egeisch] #logo{background:#fff;color:var(--green);border-radius:50%}
+[data-style=egeisch] .card{border:0;border-top:5px solid var(--green);border-radius:8px;box-shadow:0 2px 8px rgba(16,60,110,.1)}
+[data-style=egeisch] .card.today{border:0;border-top:5px solid var(--terra)}
+[data-style=egeisch] button,[data-style=egeisch] input,[data-style=egeisch] select{border-radius:99px}
+[data-style=egeisch] nav button{border-radius:0}
+
+/* Avond: donker */
+body[data-style=avond]{--bg:#17150f;--card:#232019;--fg:#f0e9da;--muted:#a89f8c;--line:#3a352a;--green:#8fbf7f;--terra:#e08a5c;color-scheme:dark}
+[data-style=avond] button.on,[data-style=avond] button.primary,[data-style=avond] .done .box{color:#17150f}
+[data-style=avond] nav button.on{background:var(--card);color:var(--green)}
+[data-style=avond] h1,[data-style=avond] h2,[data-style=avond] h3{font-family:Fraunces,Georgia,serif}
+[data-style=avond] a{color:var(--green)}
+@media(max-width:520px){#status{display:none}#status.err{display:inline}.pagehead h1{font-size:24px}[data-style=strak] header h1{font-size:22px}[data-style=keukentafel] nav button{flex:1;flex-direction:column;gap:2px;font-size:12px;padding:6px 2px}}
+[data-style=egeisch] header select{color:var(--fg)}
