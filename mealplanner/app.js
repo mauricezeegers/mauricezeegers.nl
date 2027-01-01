@@ -183,11 +183,17 @@ function openPlan(id, people) {
     const d = day(i), on = d.meals.some(m => m.rid === id);
     const date = new Intl.DateTimeFormat(lang, { weekday: 'long' }).format(new Date(2024, 0, 1 + i));
     const other = d.meals.filter(m => m.rid !== id && recipeMap().has(m.rid)).map(m => tx(recipeMap().get(m.rid).name)).join(', ');
-    return btn((on ? '✓ ' : '') + date[0].toUpperCase() + date.slice(1) + (other ? ' · ' + other : ''), () => {
+    const name = date[0].toUpperCase() + date.slice(1);
+    const pick = btn([
+      h('img', { class: 'photo day', src: `img/day${lang === 'nl' ? '-nl' : ''}-${i}.jpg`, alt: name }),
+      h('span', {}, [on ? '✓' : '', lang === 'nl' ? '' : name, other].filter(Boolean).join(' '))
+    ], () => {
       const meals = on ? d.meals.filter(m => m.rid !== id) : [...d.meals, { rid: id, people: count }];
       write({ ['d:' + i]: { ...d, meals }, ...(on ? {} : { ['r:' + id]: { ...r, lastPlanned: new Date().toISOString().slice(0, 10) } }) });
       openPlan(id, count);
     }, on ? 'day on' : 'day');
+    pick.setAttribute('aria-pressed', on);
+    return pick;
   });
   overlay(h('div', { class: 'row bar' }, h('h2', { class: 'grow' }, tx(r.name)), btn(t().close, closeOverlay)),
     h('div', { class: 'row bar' }, h('span', { class: 'grow muted' }, t().planHelp), stepper(count, n => openPlan(id, n))),
