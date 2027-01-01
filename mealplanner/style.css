@@ -85,7 +85,7 @@ main{order:3;padding-top:24px;padding-bottom:40px}
 img.photo.day{cursor:pointer}
 .planned{color:var(--green);font-size:14px;font-weight:700;margin:4px 0}
 /* Boodschappen en Vast: rustige regels onder duidelijke kopjes */
-body:is([data-tab=shop],[data-tab=staples]) .card h2{font-size:19px;color:var(--green);padding-bottom:4px}
+body:is([data-tab=shop],[data-tab=staples]) .card h2{font-size:19px;padding-bottom:4px}
 .item{gap:10px;min-height:44px}
 .item .box{flex-basis:22px;height:22px;border-radius:6px;font-size:13px}
 .item .what{font-size:14.5px}.item .what strong{font-weight:600}.item .what .muted{font-size:12px}
