@@ -396,11 +396,14 @@ function staplesView() {
     }).filter(Boolean)),
     h('details', { class: 'card', open: ui.showRoute, ontoggle: e => ui.showRoute = e.target.open }, h('summary', {}, t().route),
       aisles.map((a, i) => h('div', { class: 'meal' }, h('span', { class: 'name' }, aisleLabel(a)), h('button', { onclick: () => move(i, -1), disabled: !i }, '↑'), h('button', { onclick: () => move(i, 1), disabled: i === aisles.length - 1 }, '↓'))),
-      btn(t().newAisle, () => { const n = prompt(t().newAisle); if (n?.trim()) write({ 'cfg:customAisles': [...(val('cfg:customAisles') || []), n.trim()] }); })),
-    h('details', { class: 'backup' }, h('summary', {}, t().backup), h('div', { class: 'row' }, btn(t().export, exportData),
-      h('label', { style: 'margin:0' }, t().import + ' ', h('input', { type: 'file', accept: '.json', onchange: importData }))),
-      KEY ? h('div', { class: 'row' }, h('span', { class: 'muted' }, t().link), btn(t().copy, () => navigator.clipboard.writeText(location.href))) : null)
+      btn(t().newAisle, () => { const n = prompt(t().newAisle); if (n?.trim()) write({ 'cfg:customAisles': [...(val('cfg:customAisles') || []), n.trim()] }); }))
   ];
+}
+function openBackup() {
+  overlay(h('div', { class: 'row bar' }, h('h2', { class: 'grow' }, t().backup), btn(t().close, closeOverlay)),
+    h('div', { class: 'row bar' }, btn(t().export, exportData),
+      h('label', { style: 'margin:0' }, t().import + ' ', h('input', { type: 'file', accept: '.json', onchange: importData }))),
+    KEY ? h('div', { class: 'row' }, h('span', { class: 'muted' }, t().link), btn(t().copy, () => navigator.clipboard.writeText(location.href))) : null);
 }
 function exportData() {
   const data = { docs: Object.fromEntries(Object.entries(docs).filter(([, d]) => d.v !== null).map(([k, d]) => [k, d.v])) };
@@ -433,6 +436,7 @@ async function importData(e) {
 
 /* ---------- Opbouw ---------- */
 const ICONS = {
+  backup: 'M12 4v11M8 11l4 4 4-4M5 20h14',
   week: 'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4',
   shop: 'M3 9h18l-2 11H5zM8 9l4-6 4 6',
   recipes: 'M12 6c-2-2-5-2-9-1v14c4-1 7-1 9 1 2-2 5-2 9-1V5c-4-1-7-1-9 1zM12 6v14',
@@ -451,6 +455,9 @@ function render() {
   document.documentElement.lang = lang;
   $('#logo').replaceChildren(icon('chef'));
   $('#sync').replaceChildren(icon('sync'));
+  $('#backup').replaceChildren(icon('backup'));
+  $('#backup').title = t().backup;
+  $('#backup').setAttribute('aria-label', t().backup);
   $('#sync').title = t().sync;
   $('#title').textContent = t().app;
   $('#undo').replaceChildren('↶ ', h('span', {}, t().undo));
@@ -465,6 +472,7 @@ function render() {
   paintStatus();
 }
 $('#undo').onclick = () => { const prev = history_.pop(); if (prev) write(prev, false); };
+$('#backup').onclick = openBackup;
 $('#sync').onclick = async () => { $('#sync').classList.add('spin'); await sync(); setTimeout(() => $('#sync').classList.remove('spin'), 600); };
 $('#lang').onchange = e => { lang = e.target.value; store.set('lang', lang); render(); };
 addEventListener('hashchange', () => location.reload());

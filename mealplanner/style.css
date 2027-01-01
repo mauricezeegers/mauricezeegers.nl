@@ -92,6 +92,6 @@ body:is([data-tab=shop],[data-tab=staples]) .card h2{font-size:19px;padding-bott
 body[data-tab=staples] .meal{font-size:14.5px;min-height:44px}
 body[data-tab=staples] .meal .step button{min-width:32px;min-height:32px;padding:0;border-radius:8px}
 body[data-tab=staples] .meal>button.ghost{min-height:32px;padding:0 8px;color:var(--muted)}
-.backup{margin:28px 0 0;color:var(--muted);font-size:13px;text-align:center}
-.backup summary{cursor:pointer;padding:10px;list-style:none}.backup summary::-webkit-details-marker{display:none}
-.backup .row{justify-content:center;margin-top:6px}.backup button,.backup input{font-size:13px;min-height:36px;padding:6px 10px}
+#backup{display:grid;place-items:center;min-width:36px;padding:0;color:var(--muted)}
+@media(max-width:520px){header{gap:4px;padding-left:10px;padding-right:10px}header h1{font-size:19px;min-width:0}#undo,#sync,#backup{min-width:34px;padding:0}header select{padding-left:6px;padding-right:2px}}
+header,main{margin-top:0;margin-bottom:0}
