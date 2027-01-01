@@ -24,7 +24,7 @@ if (KEY && !paired) history.replaceState(null, '', '#k=' + KEY);
 let docs = store.get('docs', {});
 let dirty = new Set(store.get('dirty', []));
 let lang = store.get('lang', 'nl');
-let tab = store.get('tab', 'recipes');
+let tab = 'recipes';
 let history_ = [];
 const ui = { q: '', type: 'all', veg: false, fav: false, sort: 'name', aisleEdit: false, status: '' };
 const $ = s => document.querySelector(s);
@@ -448,7 +448,7 @@ function render() {
   $('#undo').replaceChildren('↶ ', h('span', {}, t().undo));
   $('#undo').disabled = !history_.length;
   $('#lang').value = lang;
-  $('#nav').replaceChildren(...Object.keys(VIEWS).map(k => h('button', { type: 'button', class: tab === k ? 'on' : '', onclick: () => { tab = k; store.set('tab', k); render(); scrollTo(0, 0); sync(); } }, icon(k), h('span', {}, t()[k]))));
+  $('#nav').replaceChildren(...Object.keys(VIEWS).map(k => h('button', { type: 'button', class: tab === k ? 'on' : '', onclick: () => { tab = k; render(); scrollTo(0, 0); sync(); } }, icon(k), h('span', {}, t()[k]))));
   const y = scrollY;
   $('#main').replaceChildren(pageHead(), ...VIEWS[tab]().flat().filter(Boolean));
   keepAwake();
