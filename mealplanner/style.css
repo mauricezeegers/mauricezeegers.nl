@@ -43,3 +43,6 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 label{display:block;margin:10px 0}
 @media(max-width:520px){#undo span{display:none}h1{font-size:19px}}
 #status{white-space:nowrap;font-size:12px}
+.photo{display:block;width:100%;height:160px;object-fit:cover;border-radius:10px;margin-bottom:8px}
+.photo.big{height:260px}
+img[hidden]{display:none}

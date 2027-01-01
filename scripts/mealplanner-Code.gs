@@ -24,6 +24,7 @@ function doPost(e) {
       if (i === undefined) { index[c.k] = rows.length; rows.push(row); } else rows[i] = row;
       dirty = true;
     });
+    if (rows.length > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), rows.length - sh.getMaxRows() + 500);
     if (dirty) sh.getRange(1, 1, rows.length, 4).setNumberFormat('@').setValues(rows);
     const since = Number(req.since) || 0;
     const out = rows.filter(r => Number(r[2]) > since).map(r => ({ k: r[0], u: Number(r[1]), v: JSON.parse(r[3]) }));
