@@ -83,3 +83,4 @@ main{order:3;padding-top:24px;padding-bottom:40px}
 .days .photo{height:auto;aspect-ratio:2/1;margin:0}
 .days button.on{background:var(--green);border-color:var(--green);color:#fff}
 img.photo.day{cursor:pointer}
+.planned{color:var(--green);font-size:14px;font-weight:700;margin:4px 0}
