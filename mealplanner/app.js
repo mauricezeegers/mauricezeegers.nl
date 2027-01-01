@@ -224,7 +224,7 @@ function shopView() {
     return h('div', { class: 'item' + (isDone ? ' done' : ''), onclick: () => write({ ['c:' + it.key]: isDone ? null : { base: it.base } }) },
       h('span', { class: 'box' }, isDone ? '✓' : ''),
       h('span', { class: 'what' }, h('strong', {}, [it.qty || '', tx(it.unit)].join(' ').trim()), ' ' + tx(it.name),
-        h('div', { class: 'muted' }, more ? `${t().now}: ${it.qty} ${tx(it.unit)}` : mark?.home ? t().home : from)),
+        !more && !mark?.home && it.from.every(f => f === '@staple') ? null : h('div', { class: 'muted' }, more ? `${t().now}: ${it.qty} ${tx(it.unit)}` : mark?.home ? t().home : from)),
       ui.aisleEdit && !isDone ? h('select', { value: aisleFor(it.name, c), style: 'max-width:46%', onclick: e => e.stopPropagation(), onchange: e => write({ ['ov:' + norm(it.name)]: { name: norm(it.name), aisle: e.target.value } }) },
         allAisles(c).map(a => h('option', { value: a, selected: a === aisleFor(it.name, c) }, aisleLabel(a)))) : null);
   };
@@ -458,6 +458,7 @@ function render() {
   $('#lang').value = lang;
   $('#nav').replaceChildren(...Object.keys(VIEWS).map(k => h('button', { type: 'button', class: tab === k ? 'on' : '', onclick: () => { tab = k; render(); scrollTo(0, 0); sync(); } }, icon(k), h('span', {}, t()[k]))));
   const y = scrollY;
+  document.body.dataset.tab = tab;
   $('#main').replaceChildren(pageHead(), ...VIEWS[tab]().flat().filter(Boolean));
   keepAwake();
   scrollTo(0, y);
