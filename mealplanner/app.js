@@ -114,8 +114,8 @@ function weekView() {
     const date = new Intl.DateTimeFormat(lang, { weekday: 'long' }).format(new Date(2024, 0, 1 + i));
     const first = meals[0] && (val('ph:' + meals[0].rid) || 'img/geen.jpg');
     return h('section', { class: 'card' + (i === todayIndex() ? ' today' : '') },
-      h('img', { class: 'photo', src: first || `img/d${i}.jpg`, alt: '' }),
-      h('h2', {}, date[0].toUpperCase() + date.slice(1), i === todayIndex() ? h('span', { class: 'muted' }, ' · ' + t().today) : null),
+      h('img', { class: first ? 'photo' : 'photo day', src: first || `img/day${lang === 'nl' ? '-nl' : ''}-${i}.jpg`, alt: '' }),
+      h('h2', { class: !first && lang === 'nl' ? 'sr' : '' }, date[0].toUpperCase() + date.slice(1), i === todayIndex() ? h('span', { class: 'muted' }, ' · ' + t().today) : null),
       meals.map((m, j) => h('div', { class: 'meal' },
         btn(tx(recipes.get(m.rid).name), () => openCook(m.rid, m.people), 'name'),
         stepper(m.people, n => setDay({ meals: meals.map((x, y) => y === j ? { ...x, people: n } : x) })),
