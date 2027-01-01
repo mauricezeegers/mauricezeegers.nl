@@ -82,3 +82,4 @@ main{order:3;padding-top:24px;padding-bottom:40px}
 .days button{display:flex;flex-direction:column;justify-content:flex-start;gap:6px;padding:6px;white-space:normal}
 .days .photo{height:auto;aspect-ratio:2/1;margin:0}
 .days button.on{background:var(--green);border-color:var(--green);color:#fff}
+img.photo.day{cursor:pointer}

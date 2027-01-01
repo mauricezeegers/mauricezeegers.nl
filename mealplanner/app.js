@@ -114,7 +114,7 @@ function weekView() {
     const date = new Intl.DateTimeFormat(lang, { weekday: 'long' }).format(new Date(2024, 0, 1 + i));
     const first = meals[0] && (val('ph:' + meals[0].rid) || 'img/geen.jpg');
     return h('section', { class: 'card' + (i === todayIndex() ? ' today' : '') },
-      h('img', { class: first ? 'photo' : 'photo day', src: first || `img/day${lang === 'nl' ? '-nl' : ''}-${i}.jpg`, alt: '' }),
+      h('img', { class: first ? 'photo' : 'photo day', src: first || `img/day${lang === 'nl' ? '-nl' : ''}-${i}.jpg`, alt: first ? '' : t().addRecipe, onclick: first ? null : () => openPicker(i) }),
       h('h2', { class: !first && lang === 'nl' ? 'sr' : '' }, date[0].toUpperCase() + date.slice(1), i === todayIndex() ? h('span', { class: 'muted' }, ' · ' + t().today) : null),
       meals.map((m, j) => h('div', { class: 'meal' },
         btn(tx(recipes.get(m.rid).name), () => openCook(m.rid, m.people), 'name'),
@@ -314,7 +314,16 @@ async function shrink(file) {
 
 /* ---------- Kookstand ---------- */
 let wake = null, cooking = false;
-async function keepAwake() { if (cooking && navigator.wakeLock) try { wake = await navigator.wakeLock.request('screen'); } catch {} }
+// Scherm aan tijdens het koken en op het boodschappentabblad.
+let waking = false;
+async function keepAwake() {
+  if (!cooking && tab !== 'shop') { wake?.release(); wake = null; return; }
+  if (waking || !navigator.wakeLock || (wake && !wake.released)) return;
+  waking = true;
+  try { wake = await navigator.wakeLock.request('screen'); } catch {}
+  waking = false;
+  if (!cooking && tab !== 'shop') keepAwake();
+}
 const ticks = new Set();
 function openCook(id, people) {
   const r = val('r:' + id);
@@ -355,7 +364,7 @@ let audio;
 function beep() { for (let i = 0; i < 3; i++) { const o = audio.createOscillator(); o.connect(audio.destination); o.frequency.value = 880; o.start(audio.currentTime + i * 0.5); o.stop(audio.currentTime + i * 0.5 + 0.3); } }
 
 function overlay(...kids) { const o = $('#overlay'); const y = o.hidden ? 0 : o.scrollTop; o.replaceChildren(h('div', {}, ...kids)); o.hidden = false; o.scrollTop = y; document.body.style.overflow = 'hidden'; }
-function closeOverlay() { $('#overlay').hidden = true; $('#overlay').replaceChildren(); document.body.style.overflow = ''; cooking = false; wake?.release(); wake = null; }
+function closeOverlay() { $('#overlay').hidden = true; $('#overlay').replaceChildren(); document.body.style.overflow = ''; cooking = false; keepAwake(); }
 
 /* ---------- Vaste boodschappen, looproute, back-up ---------- */
 function staplesView() {
@@ -442,6 +451,7 @@ function render() {
   $('#nav').replaceChildren(...Object.keys(VIEWS).map(k => h('button', { type: 'button', class: tab === k ? 'on' : '', onclick: () => { tab = k; store.set('tab', k); render(); scrollTo(0, 0); sync(); } }, icon(k), h('span', {}, t()[k]))));
   const y = scrollY;
   $('#main').replaceChildren(pageHead(), ...VIEWS[tab]().flat().filter(Boolean));
+  keepAwake();
   scrollTo(0, y);
   paintStatus();
 }
