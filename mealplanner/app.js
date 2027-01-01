@@ -230,7 +230,7 @@ function shopView() {
   };
   const add = e => {
     e.preventDefault();
-    const m = parseLine(e.target.elements.item.value);
+    const m = parseLine(e.target.elements.namedItem('item').value);
     if (!m) return;
     const key = norm(m.name) + '|' + unitInfo(m.unit)[0];
     e.target.reset(); document.activeElement.blur();
@@ -247,7 +247,7 @@ function shopView() {
 /* ---------- Recepten ---------- */
 const QTY_UNITS = 'st|g|kg|ml|cl|dl|l|el|tl|teen|blik|bos|takje|snuf|pak|pakje|zak|zakje|rol|handvol|krop|snee|pot|fles|doos|pack|pc';
 function parseLine(text) {
-  const s = text.trim().replace(',', '.');
+  const s = text.trim().replace(/^(\d+),(?=\d)/, '$1.'); // alleen een decimale komma in het aantal
   if (!s) return null;
   const m = s.match(new RegExp(`^(\\d+(?:\\.\\d+)?)\\s*(?:(${QTY_UNITS})\\b)?\\s*(.+)$`, 'i'));
   return m ? { qty: Number(m[1]), unit: (m[2] || '').toLowerCase(), name: m[3] } : { qty: 0, unit: '', name: s };
@@ -382,7 +382,7 @@ function staplesView() {
   const c = cfg(), aisles = allAisles(c);
   const add = e => {
     e.preventDefault();
-    const m = parseLine(e.target.elements.item.value);
+    const m = parseLine(e.target.elements.namedItem('item').value);
     if (!m) return;
     const id = 's-' + uid();
     document.activeElement.blur();
