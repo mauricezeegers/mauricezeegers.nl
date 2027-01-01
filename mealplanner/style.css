@@ -78,3 +78,4 @@ main{order:3;padding-top:24px;padding-bottom:40px}
 
 @media(max-width:520px){#status{display:none}#status.err{display:inline}.pagehead h1{font-size:24px}nav button{flex:1;flex-direction:column;gap:2px;font-size:12px;padding:6px 2px}}
 @media(max-width:520px){#main .card>.photo{height:110px}}
+.days{display:grid;gap:8px}.days button{text-align:left}.days button.on{background:var(--green);border-color:var(--green);color:#fff}
