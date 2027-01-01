@@ -1,0 +1,45 @@
+:root{--bg:#f8f3e8;--card:#fffdf8;--fg:#3a2d22;--muted:#7c6b5b;--line:#e3d9c6;--green:#4b6b45;--terra:#c46a3a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.45 -apple-system,BlinkMacSystemFont,Roboto,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Georgia,serif;margin:0;line-height:1.2}
+h1{font-size:22px;flex:1}h2{font-size:18px}
+header{display:flex;gap:8px;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;max-width:1100px;margin:auto}
+#status{font-size:13px;color:var(--muted)}#status.err{color:var(--terra)}
+main{max-width:1100px;margin:auto;padding:0 14px}
+button,input,select,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:9px 12px;min-height:44px}
+input,textarea{width:100%}textarea{min-height:140px}
+button{cursor:pointer;touch-action:manipulation}
+button.primary{background:var(--green);border-color:var(--green);color:#fff}
+button.ghost{background:transparent;border-color:transparent}
+button:disabled{opacity:.35}
+button.on{background:var(--green);border-color:var(--green);color:#fff}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:2}
+nav button{flex:1;border:0;border-radius:0;min-height:62px;font-size:14px;color:var(--muted)}
+nav button.on{background:var(--card);color:var(--green);font-weight:600;box-shadow:inset 0 3px var(--green)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.card.today{border:2px solid var(--terra)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));align-items:start}.grid>.card{margin:0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>.grow{flex:1;min-width:150px}
+.bar{margin-bottom:12px}
+.muted{color:var(--muted);font-size:14px}
+.chip{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:1px 8px;color:var(--muted)}
+.meal{display:flex;gap:6px;align-items:center;border-top:1px solid var(--line);padding:6px 0}
+.meal .name{flex:1;text-align:left;border:0;background:transparent;padding:6px 0}
+.step{display:flex;align-items:center;gap:2px;white-space:nowrap}.step button{min-width:40px;padding:4px}.step span{min-width:24px;text-align:center}
+.item{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);min-height:58px;cursor:pointer;user-select:none;-webkit-user-select:none}
+.box{flex:0 0 30px;height:30px;border:2px solid var(--green);border-radius:8px;display:grid;place-items:center;color:#fff}
+.item.done .box{background:var(--green)}.item.done .what{text-decoration:line-through;color:var(--muted)}
+.what{flex:1;padding:6px 0}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+#overlay{position:fixed;inset:0;background:var(--bg);overflow-y:auto;z-index:3;padding:calc(14px + env(safe-area-inset-top)) 14px 40px;overscroll-behavior:contain}
+#overlay>div{max-width:1100px;margin:auto}
+.cook{font-size:21px}
+.cook .cols{display:grid;gap:20px}
+@media(min-width:760px){.cook .cols{grid-template-columns:320px 1fr;align-items:start}}
+.cook .tick{padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
+.cook .tick.done{opacity:.35;text-decoration:line-through}
+.cook .timer{font-size:17px;margin:4px 6px 0 0}
+label{display:block;margin:10px 0}
+@media(max-width:520px){#undo span{display:none}h1{font-size:19px}}
+#status{white-space:nowrap;font-size:12px}
