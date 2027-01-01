@@ -397,7 +397,7 @@ function staplesView() {
     h('details', { class: 'card', open: ui.showRoute, ontoggle: e => ui.showRoute = e.target.open }, h('summary', {}, t().route),
       aisles.map((a, i) => h('div', { class: 'meal' }, h('span', { class: 'name' }, aisleLabel(a)), h('button', { onclick: () => move(i, -1), disabled: !i }, '↑'), h('button', { onclick: () => move(i, 1), disabled: i === aisles.length - 1 }, '↓'))),
       btn(t().newAisle, () => { const n = prompt(t().newAisle); if (n?.trim()) write({ 'cfg:customAisles': [...(val('cfg:customAisles') || []), n.trim()] }); })),
-    h('section', { class: 'card' }, h('h2', {}, t().backup), h('div', { class: 'row' }, btn(t().export, exportData),
+    h('details', { class: 'backup' }, h('summary', {}, t().backup), h('div', { class: 'row' }, btn(t().export, exportData),
       h('label', { style: 'margin:0' }, t().import + ' ', h('input', { type: 'file', accept: '.json', onchange: importData }))),
       KEY ? h('div', { class: 'row' }, h('span', { class: 'muted' }, t().link), btn(t().copy, () => navigator.clipboard.writeText(location.href))) : null)
   ];
