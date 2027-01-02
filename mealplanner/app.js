@@ -26,7 +26,7 @@ let dirty = new Set(store.get('dirty', []));
 let lang = store.get('lang', 'nl');
 let tab = 'shop';
 let history_ = [];
-const ui = { q: '', type: 'all', veg: false, fav: false, week: false, sort: 'name', aisleEdit: false, status: '' };
+const ui = { q: '', type: 'all', veg: false, fav: false, week: false, sort: 'name', aisleEdit: false, addNext: true, status: '' };
 const $ = s => document.querySelector(s);
 const t = () => T[lang];
 const uid = () => Math.random().toString(36).slice(2, 10);
@@ -508,7 +508,7 @@ function render() {
   $('#undo').replaceChildren('↶ ', h('span', {}, t().undo));
   $('#undo').disabled = !history_.length;
   $('#lang').value = lang;
-  $('#nav').replaceChildren(...Object.keys(VIEWS).map(k => h('button', { type: 'button', class: tab === k ? 'on' : '', onclick: () => { tab = k; ui.addNext = false; render(); scrollTo(0, 0); sync(); } }, icon(k), h('span', {}, t()[k]))));
+  $('#nav').replaceChildren(...Object.keys(VIEWS).map(k => h('button', { type: 'button', class: tab === k ? 'on' : '', onclick: () => { tab = k; ui.addNext = true; render(); scrollTo(0, 0); sync(); } }, icon(k), h('span', {}, t()[k]))));
   const y = scrollY;
   document.body.dataset.tab = tab;
   $('#main').replaceChildren(pageHead(), ...VIEWS[tab]().flat().filter(Boolean));
