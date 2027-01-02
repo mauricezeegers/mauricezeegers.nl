@@ -3,11 +3,11 @@
 const DAYS = ['Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag','Zondag'];
 const TYPES = ['meal','soup','side','snack','dessert','drink','base'];
 const T = {
-  nl: { app:'Maaltijdplanner', week:'Week', shop:'Boodschappen', recipes:'Recepten', staples:'Vast', undo:'Ongedaan', add:'Toevoegen', addRecipe:'+ Recept', note:'Notitie', newWeek:'Nieuwe week', newWeekQ:'Planning, extra’s en vinkjes van deze week wissen?', search:'Zoeken…', showAll:'Toon alles', choose:'Kies een recept', close:'← Terug', cook:'Koken', edit:'Bewerken', save:'Opslaan', del:'Verwijderen', delQ:'Dit verwijderen?', checked:'Afgevinkt', empty:'Niets meer te halen.', now:'nu nodig', extra:'extra', staple:'vast', aisles:'Gangpaden', fav:'Favoriet', veg:'Vegetarisch', all:'Alle', name:'Naam', type:'Type', servings:'Personen', time:'Bereidingstijd', source:'Bron', notes:'Notities', ingredients:'Ingrediënten (één per regel, bv. 200 g bloem)', method:'Bereiding (één stap per regel)', newRecipe:'Nieuw recept', byName:'Op naam', byType:'Op type', byLast:'Laatst gepland', backup:'Back-up', export:'Exporteren', import:'Importeren', steps:'Stappen', need:'Ingrediënten', none:'Geen recepten gevonden.', route:'Looproute', newAisle:'Nieuw gangpad', local:'alleen op dit apparaat', ok:'bijgewerkt', offline:'geen verbinding', imported:'Geïmporteerd', link:'Koppellink voor een ander apparaat', copy:'Kopiëren', minutes:'min', today:'vandaag', sync:'Nu synchroniseren', intro:{week:'Kies per dag wat jullie eten en voor hoeveel personen.',shop:'Alles voor deze week, per gangpad. Tik om af te vinken.',recipes:'Zoek, kook of bewerk een recept.',staples:'Wat elke week op de lijst staat, per gangpad.'}, prevWeek:'Vorige week terug', prevWeekQ:'De planning van vorige week terugzetten?', pantry:'Al in huis?', plan:'Plannen', planned:'Gepland', thisWeek:'Deze week', planHelp:'Tik op de dagen waarop je dit eet. Personen:', pantryEmpty:'Plan eerst een recept in de week. Dan staan hier de ingrediënten.', pantryHelp:'Tik aan wat jullie nog in huis hebben.', home:'in huis', photo:'Foto', removePhoto:'Foto weghalen',
+  nl: { app:'Maaltijdplanner', week:'Week', shop:'Boodschappen', recipes:'Recepten', staples:'Vast', undo:'Ongedaan', add:'Toevoegen', addRecipe:'+ Recept', note:'Notitie', newWeek:'Nieuwe week', nextWeek:'Volgende week', newWeekQ:'Nieuwe week starten? Planning en vinkjes worden gewist, open extra’s blijven staan en volgende week schuift door.', search:'Zoeken…', showAll:'Toon alles', choose:'Kies een recept', close:'← Terug', cook:'Koken', edit:'Bewerken', save:'Opslaan', del:'Verwijderen', delQ:'Dit verwijderen?', checked:'Afgevinkt', empty:'Niets meer te halen.', now:'nu nodig', extra:'extra', staple:'vast', aisles:'Gangpaden', fav:'Favoriet', veg:'Vegetarisch', all:'Alle', name:'Naam', type:'Type', servings:'Personen', time:'Bereidingstijd', source:'Bron', notes:'Notities', ingredients:'Ingrediënten (één per regel, bv. 200 g bloem)', method:'Bereiding (één stap per regel)', newRecipe:'Nieuw recept', byName:'Op naam', byType:'Op type', byLast:'Laatst gepland', backup:'Back-up', export:'Exporteren', import:'Importeren', steps:'Stappen', need:'Ingrediënten', none:'Geen recepten gevonden.', route:'Looproute', newAisle:'Nieuw gangpad', local:'alleen op dit apparaat', ok:'bijgewerkt', offline:'geen verbinding', imported:'Geïmporteerd', link:'Koppellink voor een ander apparaat', copy:'Kopiëren', minutes:'min', today:'vandaag', sync:'Nu synchroniseren', intro:{week:'Kies per dag wat jullie eten en voor hoeveel personen.',shop:'Alles voor deze week, per gangpad. Tik om af te vinken.',recipes:'Zoek, kook of bewerk een recept.',staples:'Wat elke week op de lijst staat, per gangpad.'}, prevWeek:'Vorige week terug', prevWeekQ:'Planning, extra’s en vinkjes van vorige week terugzetten?', pantry:'Al in huis?', plan:'Plannen', planned:'Gepland', thisWeek:'Deze week', planHelp:'Tik op de dagen waarop je dit eet. Personen:', pantryEmpty:'Plan eerst een recept in de week. Dan staan hier de ingrediënten.', pantryHelp:'Tik aan wat jullie nog in huis hebben.', home:'in huis', photo:'Foto', removePhoto:'Foto weghalen',
     types:['Maaltijd','Soep','Bijgerecht','Snack & borrel','Gebak & dessert','Drank','Basisrecept'] },
-  en: { app:'Meal planner', week:'Week', shop:'Shopping', recipes:'Recipes', staples:'Staples', undo:'Undo', add:'Add', addRecipe:'+ Recipe', note:'Note', newWeek:'New week', newWeekQ:'Clear this week’s plan, extras and ticks?', search:'Search…', showAll:'Show all', choose:'Choose a recipe', close:'← Back', cook:'Cook', edit:'Edit', save:'Save', del:'Delete', delQ:'Delete this?', checked:'Ticked off', empty:'Nothing left to buy.', now:'now needed', extra:'extra', staple:'staple', aisles:'Aisles', fav:'Favourite', veg:'Vegetarian', all:'All', name:'Name', type:'Type', servings:'Servings', time:'Time', source:'Source', notes:'Notes', ingredients:'Ingredients (one per line, e.g. 200 g flour)', method:'Method (one step per line)', newRecipe:'New recipe', byName:'By name', byType:'By type', byLast:'Last planned', backup:'Backup', export:'Export', import:'Import', steps:'Steps', need:'Ingredients', none:'No recipes found.', route:'Walking route', newAisle:'New aisle', local:'this device only', ok:'synced', offline:'offline', imported:'Imported', link:'Pairing link for another device', copy:'Copy', minutes:'min', today:'today', sync:'Sync now', intro:{week:'Pick what you eat each day and for how many people.',shop:'Everything for this week, by aisle. Tap to tick off.',recipes:'Search, cook or edit a recipe.',staples:'What is on the list every week, by aisle.'}, prevWeek:'Restore last week', prevWeekQ:'Restore last week’s plan?', pantry:'Already at home?', plan:'Plan', planned:'Planned', thisWeek:'This week', planHelp:'Tap the days you will eat this. People:', pantryEmpty:'Plan a recipe first. Its ingredients will show up here.', pantryHelp:'Tap what you still have at home.', home:'at home', photo:'Photo', removePhoto:'Remove photo',
+  en: { app:'Meal planner', week:'Week', shop:'Shopping', recipes:'Recipes', staples:'Staples', undo:'Undo', add:'Add', addRecipe:'+ Recipe', note:'Note', newWeek:'New week', nextWeek:'Next week', newWeekQ:'Start a new week? The plan and ticks are cleared, open extras stay and next week moves up.', search:'Search…', showAll:'Show all', choose:'Choose a recipe', close:'← Back', cook:'Cook', edit:'Edit', save:'Save', del:'Delete', delQ:'Delete this?', checked:'Ticked off', empty:'Nothing left to buy.', now:'now needed', extra:'extra', staple:'staple', aisles:'Aisles', fav:'Favourite', veg:'Vegetarian', all:'All', name:'Name', type:'Type', servings:'Servings', time:'Time', source:'Source', notes:'Notes', ingredients:'Ingredients (one per line, e.g. 200 g flour)', method:'Method (one step per line)', newRecipe:'New recipe', byName:'By name', byType:'By type', byLast:'Last planned', backup:'Backup', export:'Export', import:'Import', steps:'Steps', need:'Ingredients', none:'No recipes found.', route:'Walking route', newAisle:'New aisle', local:'this device only', ok:'synced', offline:'offline', imported:'Imported', link:'Pairing link for another device', copy:'Copy', minutes:'min', today:'today', sync:'Sync now', intro:{week:'Pick what you eat each day and for how many people.',shop:'Everything for this week, by aisle. Tap to tick off.',recipes:'Search, cook or edit a recipe.',staples:'What is on the list every week, by aisle.'}, prevWeek:'Restore last week', prevWeekQ:'Restore last week’s plan, extras and ticks?', pantry:'Already at home?', plan:'Plan', planned:'Planned', thisWeek:'This week', planHelp:'Tap the days you will eat this. People:', pantryEmpty:'Plan a recipe first. Its ingredients will show up here.', pantryHelp:'Tap what you still have at home.', home:'at home', photo:'Photo', removePhoto:'Remove photo',
     types:['Meal','Soup','Side dish','Snacks','Baking & dessert','Drink','Base recipe'] },
-  el: { app:'Πρόγραμμα γευμάτων', week:'Εβδομάδα', shop:'Ψώνια', recipes:'Συνταγές', staples:'Σταθερά', undo:'Αναίρεση', add:'Προσθήκη', addRecipe:'+ Συνταγή', note:'Σημείωση', newWeek:'Νέα εβδομάδα', newWeekQ:'Να σβηστούν το πρόγραμμα, τα έξτρα και τα τσεκ της εβδομάδας;', search:'Αναζήτηση…', showAll:'Εμφάνιση όλων', choose:'Επιλέξτε συνταγή', close:'← Πίσω', cook:'Μαγείρεμα', edit:'Επεξεργασία', save:'Αποθήκευση', del:'Διαγραφή', delQ:'Διαγραφή;', checked:'Τσεκαρισμένα', empty:'Δεν μένει τίποτα.', now:'χρειάζεται τώρα', extra:'έξτρα', staple:'σταθερό', aisles:'Διάδρομοι', fav:'Αγαπημένο', veg:'Χορτοφαγικό', all:'Όλα', name:'Όνομα', type:'Τύπος', servings:'Άτομα', time:'Χρόνος', source:'Πηγή', notes:'Σημειώσεις', ingredients:'Υλικά (ένα ανά γραμμή)', method:'Εκτέλεση (ένα βήμα ανά γραμμή)', newRecipe:'Νέα συνταγή', byName:'Κατά όνομα', byType:'Κατά τύπο', byLast:'Τελευταία χρήση', backup:'Αντίγραφο', export:'Εξαγωγή', import:'Εισαγωγή', steps:'Βήματα', need:'Υλικά', none:'Δεν βρέθηκαν συνταγές.', route:'Διαδρομή', newAisle:'Νέος διάδρομος', local:'μόνο σε αυτή τη συσκευή', ok:'συγχρονίστηκε', offline:'χωρίς σύνδεση', imported:'Έγινε εισαγωγή', link:'Σύνδεσμος για άλλη συσκευή', copy:'Αντιγραφή', minutes:'λεπτά', today:'σήμερα', sync:'Συγχρονισμός τώρα', intro:{week:'Διαλέξτε τι θα φάτε κάθε μέρα και για πόσα άτομα.',shop:'Όλα για την εβδομάδα, ανά διάδρομο.',recipes:'Αναζήτηση, μαγείρεμα ή επεξεργασία.',staples:'Ό,τι υπάρχει στη λίστα κάθε εβδομάδα.'}, prevWeek:'Προηγούμενη εβδομάδα', prevWeekQ:'Επαναφορά του προγράμματος της προηγούμενης εβδομάδας;', pantry:'Τι έχουμε ήδη', plan:'Προγραμματισμός', planned:'Προγραμματισμένο', thisWeek:'Αυτή την εβδομάδα', planHelp:'Πατήστε τις ημέρες που θα το φάτε. Άτομα:', pantryEmpty:'Προγραμματίστε πρώτα μια συνταγή.', pantryHelp:'Πατήστε ό,τι υπάρχει στο σπίτι.', home:'στο σπίτι', photo:'Φωτογραφία', removePhoto:'Αφαίρεση φωτογραφίας',
+  el: { app:'Πρόγραμμα γευμάτων', week:'Εβδομάδα', shop:'Ψώνια', recipes:'Συνταγές', staples:'Σταθερά', undo:'Αναίρεση', add:'Προσθήκη', addRecipe:'+ Συνταγή', note:'Σημείωση', newWeek:'Νέα εβδομάδα', nextWeek:'Επόμενη εβδομάδα', newWeekQ:'Νέα εβδομάδα; Το πρόγραμμα και τα τσεκ σβήνονται, τα ανοιχτά έξτρα μένουν και της επόμενης εβδομάδας μεταφέρονται.', search:'Αναζήτηση…', showAll:'Εμφάνιση όλων', choose:'Επιλέξτε συνταγή', close:'← Πίσω', cook:'Μαγείρεμα', edit:'Επεξεργασία', save:'Αποθήκευση', del:'Διαγραφή', delQ:'Διαγραφή;', checked:'Τσεκαρισμένα', empty:'Δεν μένει τίποτα.', now:'χρειάζεται τώρα', extra:'έξτρα', staple:'σταθερό', aisles:'Διάδρομοι', fav:'Αγαπημένο', veg:'Χορτοφαγικό', all:'Όλα', name:'Όνομα', type:'Τύπος', servings:'Άτομα', time:'Χρόνος', source:'Πηγή', notes:'Σημειώσεις', ingredients:'Υλικά (ένα ανά γραμμή)', method:'Εκτέλεση (ένα βήμα ανά γραμμή)', newRecipe:'Νέα συνταγή', byName:'Κατά όνομα', byType:'Κατά τύπο', byLast:'Τελευταία χρήση', backup:'Αντίγραφο', export:'Εξαγωγή', import:'Εισαγωγή', steps:'Βήματα', need:'Υλικά', none:'Δεν βρέθηκαν συνταγές.', route:'Διαδρομή', newAisle:'Νέος διάδρομος', local:'μόνο σε αυτή τη συσκευή', ok:'συγχρονίστηκε', offline:'χωρίς σύνδεση', imported:'Έγινε εισαγωγή', link:'Σύνδεσμος για άλλη συσκευή', copy:'Αντιγραφή', minutes:'λεπτά', today:'σήμερα', sync:'Συγχρονισμός τώρα', intro:{week:'Διαλέξτε τι θα φάτε κάθε μέρα και για πόσα άτομα.',shop:'Όλα για την εβδομάδα, ανά διάδρομο.',recipes:'Αναζήτηση, μαγείρεμα ή επεξεργασία.',staples:'Ό,τι υπάρχει στη λίστα κάθε εβδομάδα.'}, prevWeek:'Προηγούμενη εβδομάδα', prevWeekQ:'Επαναφορά προγράμματος, έξτρα και τσεκ της προηγούμενης εβδομάδας;', pantry:'Τι έχουμε ήδη', plan:'Προγραμματισμός', planned:'Προγραμματισμένο', thisWeek:'Αυτή την εβδομάδα', planHelp:'Πατήστε τις ημέρες που θα το φάτε. Άτομα:', pantryEmpty:'Προγραμματίστε πρώτα μια συνταγή.', pantryHelp:'Πατήστε ό,τι υπάρχει στο σπίτι.', home:'στο σπίτι', photo:'Φωτογραφία', removePhoto:'Αφαίρεση φωτογραφίας',
     types:['Κυρίως','Σούπα','Συνοδευτικό','Μεζέδες','Γλυκά','Ποτό','Βασική συνταγή'] }
 };
 
@@ -125,18 +125,46 @@ function weekView() {
   });
   return [h('div', { class: 'row bar' }, btn(t().pantry, openPantry), h('span', { class: 'grow' }), val('prev') ? btn(t().prevWeek, prevWeek) : null, btn(t().newWeek, newWeek)), h('div', { class: 'grid' }, cards)];
 }
+// Losse boodschappen: x: is deze week, xn: is volgende week.
+const keys = prefix => Object.keys(docs).filter(k => k.startsWith(prefix) && docs[k].v !== null);
+const lineKey = e => computeList([], new Map(), [], [e])[0].key;
+// Zelfde product al aanwezig: aantallen optellen in de eenheid die er al stond.
+const merged = (a, b) => a ? { ...a, qty: nice(a.qty + b.qty * unitInfo(b.unit)[1] / unitInfo(a.unit)[1]) } : b;
+function moveExtras(names, from, to) {
+  const changes = {};
+  for (const n of names) {
+    const e = val(from + n);
+    if (!e) continue;
+    changes[to + n] = merged(val(to + n), e);
+    changes[from + n] = null;
+    if (to === 'x:' && val('c:' + lineKey(e))) changes['c:' + lineKey(e)] = null;
+  }
+  write(changes);
+}
 function newWeek() {
   if (!confirm(t().newWeekQ)) return;
   const changes = {};
   const days = DAYS.map((_, i) => day(i));
-  if (days.some(d => d.meals.length)) changes.prev = days;
-  for (const k in docs) if (/^[xc]:/.test(k) && docs[k].v !== null) changes[k] = null;
+  const ticks = keys('c:'), next = keys('xn:');
+  // Bewaren wat deze knop verandert, voor "Vorige week terug".
+  if (days.some(d => d.meals.length) || ticks.length || next.length) {
+    const snap = {};
+    for (const k of [...keys('x:'), ...next]) { const n = k.slice(k.indexOf(':') + 1); snap['x:' + n] = val('x:' + n); snap['xn:' + n] = val('xn:' + n); }
+    for (const k of ticks) snap[k] = val(k);
+    changes.prev = days; changes.prevx = snap;
+  }
+  for (const k of keys('x:')) if (val('c:' + lineKey(val(k)))) changes[k] = null;
+  for (const k of next) { const x = 'x:' + k.slice(3); changes[x] = merged(changes[x] === null ? null : val(x), val(k)); changes[k] = null; }
+  for (const k of ticks) changes[k] = null;
   DAYS.forEach((_, i) => changes['d:' + i] = { meals: [], note: '' });
   write(changes);
 }
 function prevWeek() {
   if (!confirm(t().prevWeekQ)) return;
-  write(Object.fromEntries(val('prev').map((d, i) => ['d:' + i, d])));
+  const snap = val('prevx');
+  const changes = Object.fromEntries(val('prev').map((d, i) => ['d:' + i, d]));
+  if (snap) { for (const k of keys('c:')) changes[k] = null; Object.assign(changes, snap); }
+  write(changes);
 }
 // Voor het winkelen aangeven wat er nog in huis is; kruiden en olie staan bovenaan.
 function openPantry() {
@@ -225,6 +253,7 @@ function shopView() {
       h('span', { class: 'box' }, isDone ? '✓' : ''),
       h('span', { class: 'what' }, h('strong', {}, [it.qty || '', tx(it.unit)].join(' ').trim()), ' ' + tx(it.name),
         !more && !mark?.home && it.from.every(f => f === '@staple') ? null : h('div', { class: 'muted' }, more ? `${t().now}: ${it.qty} ${tx(it.unit)}` : mark?.home ? t().home : from)),
+      !isDone && it.extra && !ui.aisleEdit ? btn(t().nextWeek + ' →', e => { e.stopPropagation(); ui.showNext = true; moveExtras(keys('x:').filter(k => lineKey(val(k)) === it.key).map(k => k.slice(2)), 'x:', 'xn:'); }, 'ghost move') : null,
       ui.aisleEdit && !isDone ? h('select', { value: aisleFor(it.name, c), style: 'max-width:46%', onclick: e => e.stopPropagation(), onchange: e => write({ ['ov:' + norm(it.name)]: { name: norm(it.name), aisle: e.target.value } }) },
         allAisles(c).map(a => h('option', { value: a, selected: a === aisleFor(it.name, c) }, aisleLabel(a)))) : null);
   };
@@ -234,13 +263,26 @@ function shopView() {
     if (!m) return;
     const key = norm(m.name) + '|' + unitInfo(m.unit)[0];
     e.target.reset(); document.activeElement.blur();
-    write({ ['x:' + key]: { name: m.name, qty: m.qty || 1, unit: m.unit, lang }, ['c:' + key]: null });
+    const item = { name: m.name, qty: m.qty || 1, unit: m.unit, lang };
+    if (ui.addNext) { ui.showNext = true; write({ ['xn:' + key]: item }); }
+    else write({ ['x:' + key]: item, ['c:' + key]: null });
+  };
+  const next = keys('xn:').sort((a, b) => val(a).name.localeCompare(val(b).name, 'nl'));
+  const later = k => {
+    const [it] = computeList([], new Map(), [], [val(k)]);
+    return h('div', { class: 'meal' },
+      h('span', { class: 'name' }, h('strong', {}, [it.qty || '', tx(it.unit)].join(' ').trim()), ' ' + tx(it.name)),
+      btn('← ' + t().thisWeek, () => moveExtras([k.slice(3)], 'xn:', 'x:'), 'ghost move'),
+      btn('✕', () => write({ [k]: null }), 'ghost move'));
   };
   return [
     h('form', { class: 'row bar', onsubmit: add }, h('input', { class: 'grow', name: 'item', placeholder: t().add + '… (2 pak melk)', style: 'width:auto', autocomplete: 'off' }), h('button', { class: 'primary' }, '+'),
+      h('select', { 'aria-label': t().nextWeek, onchange: e => { ui.addNext = e.target.value === 'next'; e.target.blur(); } },
+        h('option', { value: 'this', selected: !ui.addNext }, t().thisWeek), h('option', { value: 'next', selected: !!ui.addNext }, t().nextWeek)),
       btn(t().aisles, () => { ui.aisleEdit = !ui.aisleEdit; render(); }, ui.aisleEdit ? 'on' : '')),
     open.length ? [...groups].filter(([, g]) => g.length).map(([a, g]) => h('section', { class: 'card' }, h('h2', {}, aisleLabel(a), h('span', { class: 'muted' }, ' ' + g.length)), g.sort((x, y) => x.name.localeCompare(y.name, 'nl')).map(it => line(it, false)))) : h('p', { class: 'muted' }, t().empty),
-    done.length ? h('details', { class: 'card', open: ui.showDone, ontoggle: e => ui.showDone = e.target.open }, h('summary', {}, `${t().checked} (${done.length})`), done.map(it => line(it, true))) : null
+    done.length ? h('details', { class: 'card', open: ui.showDone, ontoggle: e => ui.showDone = e.target.open }, h('summary', {}, `${t().checked} (${done.length})`), done.map(it => line(it, true))) : null,
+    next.length ? h('details', { class: 'card', open: ui.showNext, ontoggle: e => ui.showNext = e.target.open }, h('summary', {}, `${t().nextWeek} (${next.length})`), next.map(later)) : null
   ];
 }
 
@@ -466,7 +508,7 @@ function render() {
   $('#undo').replaceChildren('↶ ', h('span', {}, t().undo));
   $('#undo').disabled = !history_.length;
   $('#lang').value = lang;
-  $('#nav').replaceChildren(...Object.keys(VIEWS).map(k => h('button', { type: 'button', class: tab === k ? 'on' : '', onclick: () => { tab = k; render(); scrollTo(0, 0); sync(); } }, icon(k), h('span', {}, t()[k]))));
+  $('#nav').replaceChildren(...Object.keys(VIEWS).map(k => h('button', { type: 'button', class: tab === k ? 'on' : '', onclick: () => { tab = k; ui.addNext = false; render(); scrollTo(0, 0); sync(); } }, icon(k), h('span', {}, t()[k]))));
   const y = scrollY;
   document.body.dataset.tab = tab;
   $('#main').replaceChildren(pageHead(), ...VIEWS[tab]().flat().filter(Boolean));

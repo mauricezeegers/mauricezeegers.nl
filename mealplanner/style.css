@@ -96,3 +96,4 @@ body[data-tab=staples] .meal>button.ghost{min-height:32px;padding:0 8px;color:va
 @media(max-width:520px){header{gap:4px;padding-left:10px;padding-right:10px}header h1{font-size:19px;min-width:0}#undo,#sync,#backup{width:30px;min-width:30px;padding:0}#undo,#sync{margin-left:-6px}#logo{width:34px;height:34px;flex:none}header h1{font-size:clamp(15px,5vw,19px);white-space:nowrap}header{position:relative}#status.err{position:absolute;left:54px;bottom:0;font-size:10px;line-height:11px}header select{padding-left:6px;padding-right:2px}}
 header,main{margin-top:0;margin-bottom:0}
 #sync{color:var(--muted)}
+.item .move,.meal .move{font-size:12px;min-height:36px;padding:0 6px;color:var(--muted);white-space:nowrap}

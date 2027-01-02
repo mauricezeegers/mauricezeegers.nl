@@ -47,7 +47,7 @@ function merge_(changes) {
 function translate_(changes, rows) {
   const wanted = [];
   changes.forEach(c => {
-    if (!c.v || !/^[rsx]:/.test(c.k)) return;
+    if (!c.v || !/^(r|s|x|xn):/.test(c.k)) return;
     const texts = [c.v.name].concat((c.v.ingredients || []).map(i => i.name), c.v.method || []);
     texts.forEach(t => { if (t && String(t).trim()) wanted.push({ text: String(t).trim(), from: c.v.lang || 'nl' }); });
   });
