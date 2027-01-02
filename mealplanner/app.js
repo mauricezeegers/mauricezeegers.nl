@@ -24,7 +24,7 @@ if (KEY && !paired) history.replaceState(null, '', '#k=' + KEY);
 let docs = store.get('docs', {});
 let dirty = new Set(store.get('dirty', []));
 let lang = store.get('lang', 'nl');
-let tab = 'recipes';
+let tab = 'shop';
 let history_ = [];
 const ui = { q: '', type: 'all', veg: false, fav: false, week: false, sort: 'name', aisleEdit: false, status: '' };
 const $ = s => document.querySelector(s);
@@ -453,7 +453,7 @@ function icon(name) {
   return svg;
 }
 const pageHead = () => h('div', { class: 'pagehead' }, h('h1', {}, icon(tab), t()[tab]), h('p', { class: 'muted' }, t().intro[tab]));
-const VIEWS = { recipes: recipesView, shop: shopView, staples: staplesView, week: weekView };
+const VIEWS = { shop: shopView, staples: staplesView, recipes: recipesView, week: weekView };
 function render() {
   document.documentElement.lang = lang;
   $('#logo').replaceChildren(icon('chef'));
