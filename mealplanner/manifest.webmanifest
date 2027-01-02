@@ -1,1 +1,1 @@
-{"name":"Maaltijdplanner","short_name":"Maaltijden","display":"standalone","background_color":"#f8f3e8","theme_color":"#f8f3e8","icons":[{"src":"icon.png","sizes":"512x512","type":"image/png"}]}
+{"name":"Maaltijdplanner","short_name":"Maaltijden","display":"standalone","background_color":"#f8f3e8","theme_color":"#f8f3e8","icons":[{"src":"icon.png?v=2","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
